@@ -1,0 +1,32 @@
+# Default configuration for Pipeline Control Flow examples
+#
+# Override these values when running the scripts, e.g.:
+#   python scripts/compile_all.py --output-dir ./compiled
+
+# Compilation settings
+compilation:
+  output_dir: "./compiled"
+
+# Conditional branching defaults
+condition:
+  force_flip_result: ""  # Leave empty for random; set to "heads" or "tails" to force
+
+# Parallel loop defaults
+parallel_loop:
+  parallelism: 10         # Max concurrent loop iterations (0 = unlimited)
+  static_items:
+    - { "a": "1", "b": "2" }
+    - { "a": "10", "b": "20" }
+
+# Exit handler defaults
+exit_handler:
+  message: "Hello World!"
+
+# Recursion defaults
+recursion:
+  max_cache_staleness: "P0D"  # Disable caching to prevent infinite loops
+
+# KFP client settings (for submission)
+kfp_client:
+  host: "http://localhost:8080"
+  namespace: "kubeflow"
